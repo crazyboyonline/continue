@@ -97,6 +97,16 @@ export function setupProviderConfig(
         },
       }));
       break;
+    case "microchip":
+      newModels = [
+        {
+          uses: "microchip/autodetect",
+          with: {
+            MICROCHIP_API_KEY: apiKey,
+          },
+        },
+      ];
+      break;
     default:
       throw new Error(`Unknown provider: ${provider}`);
   }

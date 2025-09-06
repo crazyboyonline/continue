@@ -56,6 +56,7 @@ export enum OnboardingModes {
   API_KEY = "API Key",
   LOCAL = "Local",
   MODELS_ADD_ON = "Models Add-On",
+  MICROCHIP = "Microchip",
 }
 
 export interface ListHistoryOptions {

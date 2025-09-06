@@ -1,6 +1,7 @@
 import { KeyIcon } from "@heroicons/react/24/outline";
 import { OnboardingModes } from "core/protocol/core";
 import ContinueSignet from "../../svg/ContinueSignet";
+import MicrochipLogo from "../../svg/MicrochipLogo";
 import OllamaLogo from "../../svg/OllamaLogo";
 
 interface OnboardingCardTabsProps {
@@ -59,6 +60,20 @@ const renderTabButton = (
     );
   }
 
+  if (tabTitle === OnboardingModes.MICROCHIP) {
+    return (
+      <button
+        className={baseButtonClass}
+        key={tabTitle}
+        onClick={() => onTabClick(tabTitle as OnboardingModes)}
+        data-testid={`onboarding-tab-${tabTitle}`}
+      >
+        <MicrochipLogo width={18} height={18} className="-mb-0.5 mr-2" />
+        {tabTitle}
+      </button>
+    );
+  }
+
   return null;
 };
 
@@ -83,10 +98,12 @@ export function OnboardingCardTabs({
         OnboardingModes.MODELS_ADD_ON,
         OnboardingModes.API_KEY,
         OnboardingModes.LOCAL,
+        OnboardingModes.MICROCHIP,
       ]
     : [
         OnboardingModes.API_KEY,
         OnboardingModes.LOCAL,
+        OnboardingModes.MICROCHIP,
         OnboardingModes.MODELS_ADD_ON,
       ];
   return (

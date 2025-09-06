@@ -34,6 +34,7 @@ import LlamaCpp from "./LlamaCpp";
 import Llamafile from "./Llamafile";
 import LlamaStack from "./LlamaStack";
 import LMStudio from "./LMStudio";
+import Microchip from "./Microchip";
 import Mistral from "./Mistral";
 import MockLLM from "./Mock";
 import Moonshot from "./Moonshot";
@@ -118,6 +119,7 @@ export const LLMClasses = [
   Voyage,
   LlamaStack,
   TARS,
+  Microchip,
 ];
 
 export async function llmFromDescription(
