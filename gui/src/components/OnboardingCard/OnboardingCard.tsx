@@ -39,6 +39,8 @@ export function OnboardingCard({
         return <OnboardingLocalTab />;
       case OnboardingModes.MODELS_ADD_ON:
         return <OnboardingModelsAddOnTab />;
+      case OnboardingModes.MICROCHIP:
+        return <OnboardingProvidersTab />;
       default:
         return <OnboardingProvidersTab />;
     }

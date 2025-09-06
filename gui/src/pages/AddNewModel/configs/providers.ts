@@ -49,6 +49,36 @@ export const apiBaseInput: InputDescriptor = {
 };
 
 export const providers: Partial<Record<string, ProviderInfo>> = {
+  microchip: {
+    title: "Microchip",
+    provider: "microchip",
+    description: "Use Microchip's MPLAB® Chatbot compatible API",
+    icon: "microchip.png",
+    tags: [ModelProviderTags.RequiresApiKey],
+    collectInputFor: [
+      {
+        inputType: "text",
+        key: "apiKey",
+        label: "API Key",
+        placeholder: "Enter your Microchip API key",
+        required: true,
+      },
+      {
+        ...apiBaseInput,
+        defaultValue: "https://api.microchip.com/openai/v1/",
+      },
+      ...completionParamsInputsConfigs,
+    ],
+    packages: [
+      {
+        ...models.AUTODETECT,
+        params: {
+          ...models.AUTODETECT.params,
+          title: "Microchip",
+        },
+      },
+    ],
+  },
   openai: {
     title: "OpenAI",
     provider: "openai",

@@ -26,7 +26,8 @@ export function OnboardingProvidersTab({
     providers["openai"],
     providers["anthropic"],
     providers["gemini"],
-  ];
+    providers["microchip"],
+  ].filter(Boolean);
 
   const handleFormSubmit = () => {
     // Find the first provider with an API key entered
